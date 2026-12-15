@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.seo-campaign-bar').forEach(el=>el.remove());
 
   if(!document.querySelector('script[src="assets/js/contact-paper-ui.js"]')){const uiScript=document.createElement('script');uiScript.src='assets/js/contact-paper-ui.js';document.body.appendChild(uiScript);}
-  if(!document.querySelector('script[src^="assets/js/seo-meta.js"]')){const seoScript=document.createElement('script');seoScript.src='assets/js/seo-meta.js?v=20261215-rush2';document.body.appendChild(seoScript);}
+  if(!document.querySelector('script[src^="assets/js/seo-meta.js"]')){const seoScript=document.createElement('script');seoScript.src='assets/js/seo-meta.js?v=20261215-geo';document.body.appendChild(seoScript);}
   if(!document.querySelector('script[src="assets/js/visitor-tracker.js"]')){const visitorScript=document.createElement('script');visitorScript.type='module';visitorScript.src='assets/js/visitor-tracker.js';document.body.appendChild(visitorScript);}
 
   // GRAD 2026 copy patch: 3-person group benefit, folding-carton samples only.
