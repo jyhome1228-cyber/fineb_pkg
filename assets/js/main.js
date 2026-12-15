@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       const copy=deals[1].querySelector('p');
       const badge=deals[1].querySelector('.deal-badge');
       if(title)title.innerHTML='3인 이상이면<br><strong>전원 +1개</strong>';
-      if(copy)copy.innerHTML='같은 학교 또는 학과에서 3인 이상 함께 진행하면<br>참여 학생 각각의 단상자 샘플을 1개씩 추가로 증정합니다.<br><span class="grad-group-note">※ 단상자 기준 · 선물세트 제외</span>';
+      if(copy)copy.innerHTML='같은 학교 또는 학과에서 3인 이상 함께 진행하면<br>참여 학생 각각의 단상자 샘플을 1개씩 추가로 증정합니다.<br class="copy-break"><span class="grad-group-note">※ 단상자 기준 · 선물세트 제외</span>';
       if(badge)badge.textContent='3인 이상 단체 혜택';
       deals[1].dataset.gradGroupFixed='1';
     }
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const popup=popups[0];
     if(popup&&popup.dataset.gradCopyFixed!=='1'){
       const popupCopy=popup.querySelector('.grad-event-popup-content p');
-      if(popupCopy)popupCopy.textContent='전국 디자인 전공 학생 대상. 무료배송, 1:1 상담, 친구 10% 할인과 3인 이상 단체 샘플 추가 증정 혜택을 확인해보세요.';
+      if(popupCopy)popupCopy.innerHTML='전국 디자인 전공 학생 대상.<br class="copy-break">무료배송, 1:1 상담, 친구 10% 할인과 3인 이상 단체 샘플 추가 증정 혜택을 확인해보세요.';
       popup.dataset.gradCopyFixed='1';
     }
   };
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       .hero-media-label{position:absolute;left:18px;bottom:16px;z-index:2;padding:7px 10px;border-radius:999px;background:rgba(10,34,64,.66);color:#fff;font-size:9.5px;letter-spacing:.12em;font-weight:700;backdrop-filter:blur(8px)}
       .home-support-photo{min-height:340px;border-radius:20px;border:1px solid #e1e6eb;background:#eef2f5 url('https://cdn.imweb.me/upload/S2023030963558ef55ba8e/2a4304cf7c2f3.png') center/cover no-repeat;overflow:hidden}
       @media(max-width:1050px){.hero-main .hero-grid{grid-template-columns:1fr;gap:42px}.hero-media-cluster{height:430px}}
-      @media(max-width:680px){.hero-media-cluster{height:470px;grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr}.hero-media-main{grid-column:1/3;grid-row:1}.hero-media-sub01{grid-column:1}.hero-media-sub02{grid-column:2}.hero-media-card{border-radius:14px}.hero-main .hero-copy br{display:none}}
+      @media(max-width:680px){.hero-media-cluster{height:470px;grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr}.hero-media-main{grid-column:1/3;grid-row:1}.hero-media-sub01{grid-column:1}.hero-media-sub02{grid-column:2}.hero-media-card{border-radius:14px}.hero-main .hero-copy br:not(.copy-break){display:none}}
     `;
     document.head.appendChild(style);
     const cluster=document.createElement('div');
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     cluster.innerHTML=`<div class="hero-media-card hero-media-main"><span class="hero-media-label">FINE.B / PACKAGE PRODUCTION</span></div><div class="hero-media-card hero-media-sub01"></div><div class="hero-media-card hero-media-sub02"></div>`;
     oldHeroVisual.replaceWith(cluster);
     const heroCopy=homeHero.querySelector('.hero-copy');
-    if(heroCopy)heroCopy.innerHTML='패키지가 익숙하지 않아도 괜찮습니다.<br>구조 상담부터 인쇄·후가공·양산과 납품까지 필요한 과정을 함께 정리합니다.';
+    if(heroCopy)heroCopy.innerHTML='패키지가 익숙하지 않아도 괜찮습니다.<br class="copy-break">구조 상담부터 인쇄·후가공·양산과 납품까지 필요한 과정을 함께 정리합니다.';
     const sampleVisual=document.querySelector('.sample-layout .factory-photo');
     if(sampleVisual){sampleVisual.className='home-support-photo';sampleVisual.innerHTML='';}
   }
@@ -90,9 +90,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     const heroTitle=document.querySelector('.page-hero h1');
     const heroCopy=document.querySelector('.page-hero .page-hero-copy p');
     if(heroTitle)heroTitle.innerHTML='패키지가 완성되는<br>제작 흐름.';
-    if(heroCopy)heroCopy.innerHTML='사양을 정리한 뒤 인쇄·코팅·후가공·톰슨·접착·가공·포장과 납품까지 이어집니다.<br>각 단계에서 필요한 확인사항을 놓치지 않도록 파인비가 제작 전 과정을 꼼꼼하게 함께합니다.';
+    if(heroCopy)heroCopy.innerHTML='사양을 정리한 뒤 인쇄·코팅·후가공·톰슨·접착·가공·포장과 납품까지 이어집니다.<br class="copy-break">각 단계에서 필요한 확인사항을 놓치지 않도록 파인비가 제작 전 과정을 꼼꼼하게 함께합니다.';
     const deliveryDesc=document.querySelector('.process-interactive + .section .section-desc');
-    if(deliveryDesc)deliveryDesc.innerHTML='포장과 운송 방식은 납품 장소와 현장 조건에 따라 달라집니다.<br>견적 문의 시 아래 내용을 함께 알려주시면 더 정확하게 준비할 수 있습니다.';
+    if(deliveryDesc)deliveryDesc.innerHTML='포장과 운송 방식은 납품 장소와 현장 조건에 따라 달라집니다.<br class="copy-break">견적 문의 시 아래 내용을 함께 알려주시면 더 정확하게 준비할 수 있습니다.';
   }
 
   const guideSections=[...document.querySelectorAll('.guide-clean-section')];
