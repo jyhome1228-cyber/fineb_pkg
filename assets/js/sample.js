@@ -14,7 +14,7 @@ const SAMPLE_PRODUCTS=[
 const SAMPLE_CATS=[['all','전체'],['paper','종이박스'],['corrugated','골판지박스'],['bag','쇼핑백']];
 const SAMPLE_QTY=[1,2,3,5,10,20];
 const SAMPLE_PRINT=['플로터 인쇄 · 기본','교정 인쇄 · 별도 상담'];
-const SAMPLE_FINISH=['후가공 없음','박 · 상담 필요','에폭시 · 상담 필요','기타 후가공 · 상담 필요'];
+const SAMPLE_FINISH=['후가공 없음','기타 후가공 · 상담 필요'];
 const SAMPLE_PAPERS=window.FINEB_PAPER_MATERIALS||[],SAMPLE_CORR=window.FINEB_CORR_MATERIALS||[];
 const sampleState={cat:'all',product:null,qty:null,paper:null,gsm:null,print:'플로터 인쇄 · 기본',finish:'후가공 없음'};
 const $s=s=>document.querySelector(s),$$s=s=>[...document.querySelectorAll(s)];
