@@ -15,8 +15,8 @@
     'works.html':{title:'패키지 제작사례·박스 포트폴리오 | FINE.B',description:'단상자, 칼라박스, 선물박스, 싸바리, 슬리브와 특수구조 패키지 등 FINE.B의 실제 제작 사례와 패키지 완성 결과를 확인하세요.',label:'포트폴리오',pageType:'CollectionPage'},
     'guide.html':{title:'박스 주문제작 가이드 | 종이·인쇄·후가공 | FINE.B',description:'박스 구조부터 로얄아이보리·아이보리·CCP·특수지와 평량, 옵셋·별색·UV 인쇄, 코팅, 금박·형압·에폭시 후가공, 사이즈와 납품 기준까지 정리했습니다.',label:'주문제작가이드',pageType:'WebPage'},
     'sample.html':{title:'패키지 샘플 제작·소량 박스 인쇄 | FINE.B',description:'종이박스, 단상자, 골판지박스와 쇼핑백을 1·2·3·5·10·20개 단위로 소량 인쇄 샘플 제작해 구조와 디자인을 양산 전에 확인할 수 있습니다.',label:'샘플제작',pageType:'WebPage',service:'소량 패키지 인쇄 샘플 제작'},
-    'same-day-print.html':{title:'당일 인쇄 · 당일 패키지 샘플 제작 단가표 | FINE.B',description:'당일 패키지 샘플 인쇄 단가표. 일반 단상자, G형 A·B, 쇼핑백 제작 가능 여부를 상담하세요. G형 양면 인쇄 불가.',label:'당일 인쇄',pageType:'WebPage',service:'당일 패키지 샘플 인쇄 상담'},
-    'weekend-print.html':{title:'주말 인쇄 · 주말 패키지 샘플 제작 단가표 | FINE.B',description:'주말 패키지 샘플 인쇄 단가표. 일반 단상자, G형 A·B, 쇼핑백 주말 제작 가능 여부를 상담하세요. G형 양면 인쇄 불가.',label:'주말 인쇄',pageType:'WebPage',service:'주말 패키지 샘플 인쇄 상담'},
+    'same-day-print.html':{title:'당일 패키지 인쇄 150,000원부터 | 긴급 박스 샘플 제작 · 파인비 FINE.B',description:'파인비 당일 패키지 인쇄: 150,000원부터. 단상자·G형 박스·쇼핑백 소량 샘플 제작, 택배 무료·퀵 지역별 착불. 인쇄 파일과 제작 일정 확인 후 가능 여부를 안내합니다.',label:'당일 패키지 인쇄',pageType:'WebPage',service:'당일 패키지 인쇄'},
+    'weekend-print.html':{title:'주말 패키지 인쇄 180,000원부터 | 긴급 박스 샘플 제작 · 파인비 FINE.B',description:'파인비 주말 패키지 인쇄: 180,000원부터. 단상자·G형 박스·쇼핑백 소량 샘플 제작, 택배 무료·퀵 지역별 착불. 인쇄 파일과 제작 일정 확인 후 가능 여부를 안내합니다.',label:'주말 패키지 인쇄',pageType:'WebPage',service:'주말 패키지 인쇄'},
     'sample-price.html':{title:'샘플 제작 단가표 | FINE.B 파인비',description:'일반 단상자, Y형, G형, 쇼핑백, 싸바리 및 구조 개발 샘플 제작 기준 단가표.',label:'샘플 제작 단가표',pageType:'WebPage'},
     'grad2026.html':{title:'2026 디자인 전공 학생 졸업전시 샘플 제작 혜택 | FINE.B',description:'전국 디자인 전공 학생을 위한 FINE.B 졸업전시 패키지 샘플 제작 혜택. 전국 무료배송, 1:1 제작 상담, 기본 코팅과 샘플기 가공, 친구 할인과 단체 추가 증정 혜택을 확인하세요.',keywords:'졸업전시, 졸업작품, 졸전, 디자인과 졸업전시, 미대 졸업전시, 시각디자인 졸업전시, 패키지디자인 졸업전시, 산업디자인 졸업전시, 디자인 전공 학생, 대학생 패키지 제작, 졸업작품 패키지, 졸전 패키지, 패키지 샘플 제작, 단상자 샘플, 박스 샘플 제작, 소량 패키지 제작, 학생 패키지 샘플, 패키지 목업 제작, 졸업전시 샘플 제작, 파인비, FINE.B',label:'FINE.B GRAD 2026',pageType:'WebPage',service:'디자인 전공 학생 졸업전시 패키지 샘플 제작 지원'},
     'faq.html':{title:'패키지 제작 FAQ | 제작기간·최소수량·샘플 | FINE.B',description:'패키지 제작기간, 최소 제작수량, 디자인, 샘플 제작, 교정 인쇄, 박·에폭시 후가공과 제작 공정 등 자주 묻는 내용을 확인하세요.',label:'자주묻는질문',pageType:'FAQPage'},
@@ -66,8 +66,9 @@
     const faq=[...document.querySelectorAll('.faq-item')].map(item=>{const q=item.querySelector('.faq-q')?.textContent?.replace(/\+\s*$/,'').trim();const a=item.querySelector('.faq-a')?.textContent?.replace(/\s+/g,' ').trim();return q&&a?{'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}:null;}).filter(Boolean);
     const faqPage=graph.find(item=>item['@id']===canonical+'#webpage');if(faq.length&&faqPage)faqPage.mainEntity=faq;
   }
-  document.getElementById('fineb-seo-schema')?.remove();
-  const schema=document.createElement('script');schema.id='fineb-seo-schema';schema.type='application/ld+json';schema.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});document.head.appendChild(schema);
+  const staticRushSchema=['same-day-print.html','weekend-print.html'].includes(path)&&document.getElementById('fineb-seo-schema');
+  if(!staticRushSchema){document.getElementById('fineb-seo-schema')?.remove();
+  const schema=document.createElement('script');schema.id='fineb-seo-schema';schema.type='application/ld+json';schema.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});document.head.appendChild(schema);}
 
   const localDateKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
   const campaignActive=()=>{const d=new Date();const key=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();return key>=20260801&&key<=20260930;};
