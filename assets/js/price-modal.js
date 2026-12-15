@@ -1,4 +1,6 @@
 (()=>{'use strict';
+  const service=new URLSearchParams(location.search).get('service');
+  const target=service==='same-day'?{page:'same-day-print.html',label:'당일 인쇄'}:service==='weekend'?{page:'weekend-print.html',label:'주말 인쇄'}:{page:'sample-price.html',label:'샘플 제작'};
   let overlay=null,previousFocus=null,previousOverflow='',inertElements=[];
   function close(proceed=false){
     if(!overlay)return;
@@ -15,7 +17,7 @@
     overlay=document.createElement('div');
     overlay.className='fineb-price-overlay';
     overlay.setAttribute('role','presentation');
-    overlay.innerHTML='<div class="fineb-price-dialog" role="dialog" aria-modal="true" aria-label="샘플 제작 기준 단가표"><div class="fineb-price-modal-header"><div><small>FINE.B / SAMPLE PRICE</small><strong>샘플 제작 단가표</strong></div><button type="button" class="fineb-price-close" aria-label="단가표 팝업 닫기">×</button></div><iframe class="fineb-price-frame" src="sample-price.html?modal=1&v=20261215" title="파인비 샘플 제작 단가표" loading="eager"></iframe><div class="fineb-price-modal-footer"><span>택배 배송비 무료 · 퀵서비스 지역별 착불</span><button type="button" class="fineb-price-confirm">'+(document.querySelector('#sample-form')?'단가 확인 · 샘플 신청하기':'단가 확인 완료')+'</button></div></div>';
+    overlay.innerHTML='<div class="fineb-price-dialog" role="dialog" aria-modal="true" aria-label="'+target.label+' 기준 단가표"><div class="fineb-price-modal-header"><div><small>FINE.B / SAMPLE PRICE</small><strong>'+target.label+' 단가표</strong></div><button type="button" class="fineb-price-close" aria-label="단가표 팝업 닫기">×</button></div><iframe class="fineb-price-frame" src="'+target.page+'?modal=1&v=20261215-rush2" title="파인비 '+target.label+' 단가표" loading="eager"></iframe><div class="fineb-price-modal-footer"><span>택배 배송비 무료 · 퀵서비스 지역별 착불</span><button type="button" class="fineb-price-confirm">'+(document.querySelector('#sample-form')?'단가 확인 · '+target.label+' 신청하기':'단가 확인 완료')+'</button></div></div>';
     document.body.appendChild(overlay);
     inertElements=[...document.querySelectorAll('body > header, body > main, body > footer')].filter(el=>!el.inert);inertElements.forEach(el=>el.inert=true);
     document.body.style.overflow='hidden';
